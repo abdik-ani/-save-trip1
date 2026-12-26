@@ -230,3 +230,40 @@ body:has(#contact:target) .nav-list a[href="#contact"] { background: var(--prima
     .page-banner h2 { font-size: 32px; }
     .feature { font-size: 14px; flex-direction: column; text-align: center; gap: 4px; }
 }
+
+/* ---------- DESTINATION ANIMATIONS ---------- */
+
+/* Smooth image zoom */
+.destination img {
+    transition: transform 0.7s ease;
+}
+
+.destination:hover img {
+    transform: scale(1.07);
+}
+
+/* Scroll reveal */
+@media (prefers-reduced-motion: no-preference) {
+
+    .js-motion .destination {
+        opacity: 0;
+        transform: translateY(25px);
+        transition:
+            opacity 0.7s ease,
+            transform 0.7s ease;
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .js-motion .destination.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile and accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .destination img {
+        transition: none;
+    }
+}
+
